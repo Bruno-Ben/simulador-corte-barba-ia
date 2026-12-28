@@ -1,29 +1,34 @@
-# Barber Visagism — Protótipo de Visagismo Subtrativo com IA
+# Simulador de Corte de Cabelo e Barba com IA
 
-Analisa geometria facial e zonas de densidade da barba via **MediaPipe FaceLandmarker + OpenCV (CIELAB e textura)**, gera um plano de visagismo (via Gemini) e renderiza **3 opções visuais de corte/barba** com validação automática contra geração de pelo em pele limpa (*bare skin guard*).
+Analisa uma foto do rosto (ou imagem da webcam) e gera **3 sugestões realistas de corte de cabelo e estilo de barba**, respeitando onde a barba realmente cresce na pessoa — sem "inventar" barba em áreas de pele limpa.
 
-## Motores suportados
-- `qwen` (padrão): **Qwen-Image-Edit 2511 (4-bit local, Apache 2.0)**
-- `flux`: **FLUX.1 Kontext [dev] (4-bit local)**
-- `both`: gera comparativo lado a lado (`compare.html`) entre Qwen e FLUX
-- `gemini`: **Gemini Image API (cloud)**
+## O que o projeto faz
+1. Mede o formato do rosto e mapeia onde há barba cheia, rala ou pele limpa.
+2. Sugere 3 estilos de corte e barba pensados para o formato do rosto.
+3. Gera as prévias visuais e monta uma página HTML para comparar o antes e depois.
 
-## Uso rápido
+## Modelos de imagem suportados
+- `qwen` (padrão): roda localmente na placa de vídeo (gratuito e uso comercial livre).
+- `flux`: alternativa local de alta qualidade.
+- `both`: gera uma tela comparando Qwen e FLUX lado a lado.
+- `gemini`: geração na nuvem via API do Google.
+
+## Como usar
 
 ```powershell
 $env:GEMINI_API_KEY="SUA_CHAVE_AQUI"
 
-# A partir de uma foto (motor local Qwen):
+# Gerar 3 sugestões a partir de uma foto:
 python barber_prototype.py caminho\da\foto.jpg
 
-# Capturando direto da webcam:
+# Tirar foto direto da webcam:
 python barber_prototype.py --webcam
 
-# Apenas métricas e plano (sem renderizar imagens):
+# Gerar apenas a análise e o plano (sem renderizar imagens):
 python barber_prototype.py caminho\da\foto.jpg --skip-render
 
-# Comparativo Qwen vs FLUX reutilizando o plano salvo:
+# Comparar os dois modelos locais lado a lado:
 python barber_prototype.py caminho\da\foto.jpg --engine both --reuse-plan
 ```
 
-Os relatórios HTML e imagens geradas são salvos localmente em `output/barber_report/`.
+Os resultados (imagens e páginas HTML) são salvos localmente em `output/barber_report/`.
